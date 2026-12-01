@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Training Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>💪 Smart Training Planner</h1>
+    <p>Buat jadwal latihan mingguan sesuai tujuan, level, dan waktumu.</p>
+  </header>
+
+  <main class="container">
+    <!-- FORM -->
+    <section class="card" id="formSection">
+      <h2>1. Atur Profilmu</h2>
+      <form id="plannerForm">
+        <label>Nama
+          <input type="text" id="nama" placeholder="Contoh: Andi" required>
+        </label>
+
+        <label>Tujuan
+          <select id="tujuan">
+            <option value="otot">Membentuk otot</option>
+            <option value="lemak">Membakar lemak</option>
+            <option value="stamina">Meningkatkan stamina</option>
+          </select>
+        </label>
+
+        <label>Level
+          <select id="level">
+            <option value="pemula">Pemula</option>
+            <option value="menengah">Menengah</option>
+            <option value="lanjut">Lanjut</option>
+          </select>
+        </label>
+
+        <label>Hari latihan per minggu: <strong id="hariLabel">3</strong>
+          <input type="range" id="hari" min="2" max="6" value="3">
+        </label>
+
+        <label>Durasi per sesi: <strong id="durasiLabel">30</strong> menit
+          <input type="range" id="durasi" min="20" max="60" step="10" value="30">
+        </label>
+
+        <button type="submit" class="btn">Buat Jadwal</button>
+      </form>
+
+      <details class="bmi">
+        <summary>Hitung BMI (opsional)</summary>
+        <div class="bmi-row">
+          <input type="number" id="tb" placeholder="Tinggi (cm)" min="100" max="250">
+          <input type="number" id="bb" placeholder="Berat (kg)" min="30" max="250">
+          <button type="button" class="btn small" id="hitungBmi">Hitung</button>
+        </div>
+        <p id="bmiHasil" class="muted"></p>
+      </details>
+    </section>
+
+    <!-- HASIL -->
+    <section id="hasil" class="hidden">
+      <div class="card">
+        <h2 id="sapaan"></h2>
+        <p id="ringkasan" class="muted"></p>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div id="progressFill"></div></div>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="stats">
+          <div><strong id="statSesi">0/0</strong><span>Sesi selesai</span></div>
+          <div><strong id="statLatihan">0/0</strong><span>Latihan selesai</span></div>
+          <div><strong id="statMenit">0</strong><span>Menit latihan</span></div>
+        </div>
+        <button class="btn danger small" id="resetBtn">Reset Jadwal</button>
+      </div>
+
+      <h2 class="section-title">2. Jadwal Mingguanmu</h2>
+      <div id="jadwal" class="grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Dibuat untuk tugas kuliah • Data tersimpan di browser (localStorage)</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
